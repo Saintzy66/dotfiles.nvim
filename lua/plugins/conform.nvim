@@ -1,0 +1,20 @@
+-- ~/.config/nvim/lua/plugins/conform.lua
+return {
+  "stevearc/conform.nvim",
+  event = { "BufWritePre" }, -- Load before saving
+  cmd = { "ConformInfo" },
+  opts = {
+    formatters_by_ft = {
+      lua = { "stylua" },
+      c = { "clang-format" },
+      cpp = { "clang-format" },
+      sh = { "beautysh" },
+    },
+    -- Auto-format on save
+    format_on_save = {
+      timeout_ms = 500,
+      lsp_fallback = true,
+    },
+  },
+}
+
